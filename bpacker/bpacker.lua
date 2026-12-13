@@ -54,8 +54,8 @@ local function deflate(str)
 end
 
 local function lzss(str)
-  if computer.getArchitecture() ~= 'Lua 5.3' then
-    io.stderr:write('This program requires Lua 5.3')
+  if not computer.getArchitecture():match('^Lua 5%.[34]') then
+    io.stderr:write('This program requires Lua 5.3 or 5.4')
     return
   end
   local lzss_ = require('lzss')
@@ -80,7 +80,7 @@ if fs.isDirectory(filename) then
 end
 
 if options.m then
-  os.execute('minify.lua minify ' .. filename .. ' >> ' .. filename .. '.min')
+  os.execute('minify.lua minify ' .. filename .. ' > ' .. filename .. '.min')
   filename = filename .. '.min'
 end
 
